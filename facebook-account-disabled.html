@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facebook</title>
+<!-- 浏览器标签图标：Facebook 官方 f 标志（蓝色圆形底 + 白色 f，满幅无留白，保证小尺寸清晰） -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14222 14222'%3E%3Cpath fill='%231977F3' d='M14222 7111c0,-3927 -3184,-7111 -7111,-7111 -3927,0 -7111,3184 -7111,7111 0,3549 2600,6491 6000,7025l0 -4969 -1806 0 0 -2056 1806 0 0 -1567c0,-1782 1062,-2767 2686,-2767 778,0 1592,139 1592,139l0 1750 -897 0c-883,0 -1159,548 -1159,1111l0 1334 1972 0 -315 2056 -1657 0 0 4969c3400,-533 6000,-3475 6000,-7025z'/%3E%3Cpath fill='%23FEFEFE' d='M9879 9167l315 -2056 -1972 0 0 -1334c0,-562 275,-1111 1159,-1111l897 0 0 -1750c0,0 -814,-139 -1592,-139 -1624,0 -2686,984 -2686,2767l0 1567 -1806 0 0 2056 1806 0 0 4969c362,57 733,86 1111,86 378,0 749,-30 1111,-86l0 -4969 1657 0z'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #f0f2f5;
+    color: #1c1e21;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== 顶部导航：左侧 Facebook 标志，右侧账户 ===== */
+  .topbar {
+    height: 56px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+    position: relative;
+    z-index: 2;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .brand .fb-mark { display: block; width: 40px; height: 40px; }
+  .brand .fb-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.2px;
+    color: #1877f2;
+  }
+
+  .account {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px 4px 4px;
+    border-radius: 21px;
+    cursor: pointer;
+    transition: background .12s ease;
+  }
+  .account:hover { background: #f0f2f5; }
+  .account .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #6b5644;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+    overflow: hidden;
+  }
+  .account .name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1c1e21;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .account .caret {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #e4e6eb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%231c1e21' d='M10 13.5 5.6 8.7l1.1-1 3.3 3.6 3.3-3.6 1.1 1z'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+  }
+
+  /* ===== 主区域 ===== */
+  .main {
+    min-height: calc(100% - 56px);
+    display: flex;
+    justify-content: center;
+    padding: 176px 16px 60px;
+  }
+
+  .notice {
+    width: 100%;
+    max-width: 740px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .12), 0 0 1px rgba(0, 0, 0, .1);
+    padding: 24px;
+    align-self: flex-start;
+  }
+
+  .notice h1 {
+    margin: 0 0 16px;
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #1c1e21;
+  }
+
+  .notice p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #1c1e21;
+  }
+
+  .notice p:last-of-type { margin-bottom: 20px; }
+
+  .btn-primary {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #1877f2;
+    color: #fff;
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 700;
+    font-family: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .12s ease;
+  }
+  .btn-primary:hover { background: #166fe5; }
+  .btn-primary:active { background: #1466d2; }
+  .btn-primary:focus-visible { outline: 2px solid #1c1e21; outline-offset: 2px; }
+
+  .link-row {
+    margin-top: 16px;
+    text-align: center;
+  }
+  .link-row a {
+    color: #1877f2;
+    font-size: 15px;
+    line-height: 20px;
+    text-decoration: none;
+  }
+  .link-row a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .main { padding-top: 48px; }
+    .notice { padding: 20px; }
+    .notice h1 { font-size: 20px; }
+    .brand .fb-name { display: none; }
+    .account .name { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部栏 ===== -->
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Facebook">
+    <!-- Facebook 官方 f 标志（矢量，任意尺寸清晰） -->
+    <svg class="fb-mark" viewBox="0 0 14222 14222" role="img" aria-label="Facebook">
+      <path fill="#1977F3" d="M14222 7111c0,-3927 -3184,-7111 -7111,-7111 -3927,0 -7111,3184 -7111,7111 0,3549 2600,6491 6000,7025l0 -4969 -1806 0 0 -2056 1806 0 0 -1567c0,-1782 1062,-2767 2686,-2767 778,0 1592,139 1592,139l0 1750 -897 0c-883,0 -1159,548 -1159,1111l0 1334 1972 0 -315 2056 -1657 0 0 4969c3400,-533 6000,-3475 6000,-7025z"/>
+      <path fill="#FEFEFE" d="M9879 9167l315 -2056 -1972 0 0 -1334c0,-562 275,-1111 1159,-1111l897 0 0 -1750c0,0 -814,-139 -1592,-139 -1624,0 -2686,984 -2686,2767l0 1567 -1806 0 0 2056 1806 0 0 4969c362,57 733,86 1111,86 378,0 749,-30 1111,-86l0 -4969 1657 0z"/>
+    </svg>
+    <span class="fb-name">Facebook</span>
+  </a>
+
+  <div class="account" role="button" tabindex="0">
+    <div class="avatar">L</div>
+    <span class="name">Linen Grass</span>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+</header>
+
+<!-- ===== 账户停用提示 ===== -->
+<main class="main">
+  <section class="notice" role="alert">
+    <h1>我们禁用了你的账户</h1>
+    <p>我们审核了你的账户，发现它仍然违反了我们社群守则有关账户诚信的规定。</p>
+    <p>你无法再就这项决定申请复审。</p>
+    <p>如需详细了解我们停用账户的原因，请查看社群守则。</p>
+    <button class="btn-primary" type="button">下载你的信息</button>
+    <div class="link-row">
+      <a href="#">详细了解账户诚信</a>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
